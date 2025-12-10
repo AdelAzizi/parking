@@ -33,7 +33,7 @@ public class MyQueue {
     public Car dequeue() {
         // اگر صف خالیه، null برنمیگردونیم
         if (this.front == null) {
-            System.out.println("!!! Hoshdar: Saf khali ast!!!");
+            System.out.println("!!! Hoshdar: Saf khali ast !!!");
             return null;
         }
 

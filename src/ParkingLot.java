@@ -82,11 +82,10 @@ public class ParkingLot {
     }
 
     // 4. پیدا کردن ماشین 
-    // 4. پیدا کردن ماشین (Find) با گزارش دقیق طبق PDF
     public void findCar(String carId) {
         boolean found = false;
         
-        // حلقه روی تمام استک‌ها (کوچه‌ها)
+        // حلقه روی تمام استک‌ها 
         for (int i = 0; i < stacks.length; i++) {
             
             // این تابع توی MyStack میره و میشماره ببینه ماشین چندمین گره هست
@@ -101,7 +100,7 @@ public class ParkingLot {
                 System.out.println("=======================\n");
                 
                 found = true;
-                break; // پیدا شد، دیگه بقیه رو نگرد
+                break; 
             }
         }
 
@@ -110,15 +109,14 @@ public class ParkingLot {
         }
     }
 
-    // 5. خروج ماشین (Exit)
-    // طبق پروژه: فقط اگر ماشین دمِ درِ (Top) یکی از استک ها باشه میتونه خارج بشه
+    // 5. خروج ماشین 
     public void exitCar(String carId) {
         boolean exited = false;
 
         for (int i = 0; i < stacks.length; i++) {
-            // اول چک میکنیم استک خالی نباشه که ارور نده
+            // اول چک میکنیم استک خالی نباشه
             if (!stacks[i].isEmpty()) {
-                // چک میکنیم ماشینِ سرِ استک، همونیه که میخوایم؟
+                // چک میکنیم ماشینِ سرِ استک، همونیه که میخوایم
                 if (stacks[i].peek().id.equals(carId)) {
                     stacks[i].pop(); // حذفش میکنیم
                     System.out.println("Mashin " + carId + " az Stack " + i + " kharej shod .");
@@ -132,8 +130,59 @@ public class ParkingLot {
             System.out.println("Khata: Mashin " + carId + " ya nist, ya zire mashin haye dige gir karde!");
         }
     }
+
+    // 6. جابجایی بین دو استک 
+    public void relocate(int i, int j) {
+        
+        // اول چک کنیم شماره ها درست باشه 
+        if (i < 0 || i >= stacks.length || j < 0 || j >= stacks.length) {
+            System.out.println("Khata: Shomare Stack ha namotabar ast.");
+            return;
+        }
+
+        if (i == j) {
+            System.out.println("Khata: Mabda va Maghsad nemitavanad yeki bashad.");
+            return;
+        }
+
+        System.out.println("\n>>> Shoroo jabejay az Stack " + i + " be samt Stack " + j + " >>>");
+
+        // تا وقتی استک مبدا (i) خالی نشدهادمه بده 
+        while (!stacks[i].isEmpty()) {
+            
+            // 1. برداشتن ماشین از مبدا
+            Car movingCar = stacks[i].pop();
+
+            // 2. پیدا کردن جای خالی (از j شروع میکنیم میریم جلو)
+            int currentDest = j;
+            boolean isParked = false;
+
+            // حلقه میزنیم تا یه استک خالی پیدا کنیم (j, j+1, j+2 ...)
+            while (currentDest < stacks.length) {
+                
+                // اگر این استک جا داشت، پارک میکنیم 
+                if (!stacks[currentDest].isFull()) {
+                    stacks[currentDest].push(movingCar);
+                    System.out.println("Mashin " + movingCar.id + " montaghel shod be Stack " + currentDest);
+                    isParked = true;
+                    break; // چون پارک شد خارج میشیم تا ماشین بعدی رو پارک کنیم 
+                }
+                
+                // اگر پر بود، میریم سراغ استک بعدی
+                currentDest++;
+            }
+
+            // اگر به ته پارکینگ رسیدیم و هنوز جا پیدا نکردیم!
+            if (!isParked) {
+                System.out.println("!!! Hoshdar: Jaye khali baraye " + movingCar.id + " peyda nashod  !!!");
+                // اینجا ماشین  بیرون میمونه چون طبق پروژه Stack i حتما باید خالی بشه
+            }
+        }
+        
+        System.out.println(">>> Payan jabejay (Stack " + i + " kamelan khali shod) <<<\n");
+    }
     
-    // نمایش وضعیت کلی (برای دیباگ خودمون)
+    // نمایش وضعیت کلی 
     public void printStatus() {
         System.out.println("\n--- Vaziat Parking ---");
         for (int i=0; i<stacks.length; i++) {
