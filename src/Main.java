@@ -1,28 +1,36 @@
 public class Main {
     public static void main(String[] args) {
-        // ساختن صف
-        MyQueue queue = new MyQueue();
+        // ساختن یک استک با شماره 1 و ظرفیت فقط 2 ماشین
+        MyStack stack = new MyStack(1, 2);
 
-        // دو تا ماشین میسازیم
-        Car c1 = new Car("Pride-111");
-        Car c2 = new Car("Peugeot-206");
+        Car c1 = new Car("Pride");
+        Car c2 = new Car("Peugeot");
+        Car c3 = new Car("Samand");
 
-        // ماشین ها وارد صف میشن
-        System.out.println("Vared shodan be saf...");
-        queue.enqueue(c1);
-        queue.enqueue(c2);
-
-        // حالا یکی رو از صف خارج میکنیم
-        Car output1 = queue.dequeue();
-        System.out.println("In mashin az saf raft biroon: " + output1.id);
-        Car output2= queue.dequeue();
-        System.out.println("In mashin az saf raft biroon: " + output2.id);
+        System.out.println("--- Shoroo Park ---");
         
+        // 1. پارک کردن پراید
+        stack.push(c1);
+        System.out.println("Pride park shod.");
 
+        // 2. پارک کردن پژو
+        stack.push(c2);
+        System.out.println("Peugeot park shod.");
 
-        // چک کنیم نفر بعدی کیه (بدون اینکه حذفش کنیم دستی نگاه میکنیم)
-        if (queue.front != null) {
-            System.out.println("Nafar badi ke nobateshe: " + queue.front.data.id);
+        // 3. تلاش برای پارک سمند (باید ارور بده)
+        boolean result = stack.push(c3);
+        if (!result) {
+            System.out.println("Natoonestin Samand ro park konim.");
         }
+
+        System.out.println("\n--- Shoroo Khorooj ---");
+
+        // 4. خروج اول (باید پژو باشه، چون آخرین نفر اومده بود)
+        Car out1 = stack.pop();
+        System.out.println("Khorooj aval: " + out1.id); // انتظار: Peugeot
+
+        // 5. خروج دوم (باید پراید باشه)
+        Car out2 = stack.pop();
+        System.out.println("Khorooj dovom: " + out2.id); // انتظار: Pride
     }
 }
