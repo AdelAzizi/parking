@@ -1,34 +1,48 @@
 public class Main {
     public static void main(String[] args) {
-        MyStack stack = new MyStack(1, 5); // ظرفیت 5
+        // پارکینگ با 3 تا استک، هر کدوم ظرفیت 2 ماشین
+        ParkingLot pl = new ParkingLot(3, 2);
 
-        // پلاک ها رو نامرتب وارد میکنیم (C, A, B)
-        stack.push(new Car("C-Samand"));
-        stack.push(new Car("A-Pride"));
-        stack.push(new Car("B-Peugeot"));
+        System.out.println("=== 1. Voroode Mashin ha be Saf ===");
+        pl.arrival(new Car("Benz"));
+        pl.arrival(new Car("BMW"));
+        pl.arrival(new Car("Audi"));
+        pl.arrival(new Car("Ford"));
 
-        // 1. تست جستجو
-        int pos = stack.findPosition("A-Pride");
-        System.out.println("Jaygah A-Pride ghabl az sort: " + pos); 
-        // A-Pride دومین ماشینی بود که وارد شد، ولی چون استک برعکسه:
-        // C (ته) -> A (وسط) -> B (سر/top). پس A باید جایگاه 2 باشه.
+        System.out.println("\n=== 2. Park kardan ===");
+        // اولی میره تو اولین جای خالی (Stack 0)
+        pl.parkInFirstAvailable(); 
+        
+        pl.printStatus();
+        
+        // دومی رو دستی میفرستیم تو Stack 1
+        pl.parkInSpecificStack(1);
+        
+        pl.printStatus();
+        // سومی میره تو اولین جای خالی (Stack 0 - چون ظرفیتش 2 بود و الان 1 دونه داره)
+        pl.parkInFirstAvailable();
+        
+        pl.printStatus();
+        // چهارمی میره تو اولین جای خالی (Stack 0 پر شده، باید بره Stack 1)
+        pl.parkInFirstAvailable();
 
-        // 2. تست مرتب سازی
-        System.out.println("Dar hale moratab sazi...");
-        stack.sortStack();
+        pl.printStatus();
 
-        // الان ترتیب باید الفبایی شده باشه: A (سر/top) -> B -> C (ته)
-        // نکته: توی MergeSort ما "لینک ها" رو جابجا کردیم.
-        // لیست پیوندی ما الان شده: A -> B -> C
-        // یعنی top الان باید A باشه.
+        System.out.println("=== 3. Jostojoo (Find) ===");
+        // Benz اولین ماشینی بود که رفت تو Stack 0. بعدش Audi رفت روش.
+        // پس Benz باید عمق 2 باشه توی Stack 0.
+        pl.findCar("Benz");
+        pl.findCar("nenz");
+        
 
-        System.out.println("--- Bad az Sort ---");
-        System.out.println("Top stack hast: " + stack.peek().id); // انتظار: A-Pride
+        System.out.println("\n=== 4. Khorooj (Exit) ===");
+        // تلاش برای خروج Benz (چون Audi روش هست، نباید بتونه خارج بشه)
+        pl.exitCar("Benz");
 
-        // بیایم همه رو خارج کنیم ببینیم ترتیب چجوریه
-        while (!stack.isEmpty()) {
-            System.out.println("Pop: " + stack.pop().id);
-        }
-        // ترتیب خروج باید A, B, C باشه (چون A الان top هست)
+        // تلاش برای خروج Audi (چون روی Stack 0 هست، باید خارج بشه)
+        pl.exitCar("Audi");
+        
+        // حالا که Audi رفت، Benz آزاد میشه. دوباره امتحان میکنیم
+        pl.exitCar("Benz");
     }
 }
