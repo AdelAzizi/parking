@@ -104,5 +104,75 @@ public class MyStack {
         return -1; // کل استک رو گشتیم و نبود
     }
 
+    // --- شروع توابع مرتب سازی (Merge Sort) ---
+
+    public void sortStack() {
+        // لیست رو مرتب میکنیم و سر جدید رو میذاریم توی top
+        this.top = mergeSort(this.top);
+        System.out.println("Stack shomare " + this.id + " moratab shod.");
+    }
+
+    // تابع اصلی بازگشتی
+    private Node mergeSort(Node head) {
+        // شرط توقف: اگر لیست خالی بود یا فقط یک عضو داشت
+        if (head == null || head.next == null) {
+            return head;
+        }
+
+        // 1. پیدا کردن وسط لیست
+        Node middle = getMiddle(head);
+        Node nextToMiddle = middle.next;
+
+        // جدا کردن لیست به دو قسمت
+        middle.next = null; // ارتباط وسط رو قطع میکنیم تا دو تا لیست جدا بشن
+
+        // 2. مرتب کردن سمت چپ 
+        Node left = mergeSort(head);
+
+        // 3. مرتب کردن سمت راست 
+        Node right = mergeSort(nextToMiddle);
+
+        // 4. ادغام دو قسمت مرتب شده
+        return sortedMerge(left, right);
+    }
+
+    // تابع کمکی: ادغام دو تا لیست که از قبل مرتب هستن
+    private Node sortedMerge(Node a, Node b) {
+        Node result = null;
+
+        // اگر یکی خالی  بود، اون یکی رو برگردون
+        if (a == null) return b;
+        if (b == null) return a;
+
+        // مقایسه پلاک ها 
+        // اگر منفی باشه یعنی a کوچیکتره (یا الفبایی جلوتره)
+        if (a.data.id.compareTo(b.data.id) <= 0) {
+            result = a;
+            result.next = sortedMerge(a.next, b);
+        } else {
+            result = b;
+            result.next = sortedMerge(a, b.next);
+        }
+        return result;
+    }
+
+    // تابع کمکی: پیدا کردن وسط لیست پیوندی با استفاده از ایده لاکپشت و خرگوش 
+    
+    private Node getMiddle(Node head) {
+        if (head == null) return head;
+
+        Node slow = head;  //لاکپشت
+        Node fast = head.next;   //خرگوش
+
+        // وقتی خرگوش برسه ته خط، لاکپشت رسیده وسط
+        while (fast != null) {
+            fast = fast.next;
+            if (fast != null) {
+                slow = slow.next;
+                fast = fast.next;
+            }
+        }
+        return slow;
+    }
     
 }

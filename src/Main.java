@@ -1,36 +1,34 @@
 public class Main {
     public static void main(String[] args) {
-        // ساختن یک استک با شماره 1 و ظرفیت فقط 2 ماشین
-        MyStack stack = new MyStack(1, 2);
+        MyStack stack = new MyStack(1, 5); // ظرفیت 5
 
-        Car c1 = new Car("Pride");
-        Car c2 = new Car("Peugeot");
-        Car c3 = new Car("Samand");
+        // پلاک ها رو نامرتب وارد میکنیم (C, A, B)
+        stack.push(new Car("C-Samand"));
+        stack.push(new Car("A-Pride"));
+        stack.push(new Car("B-Peugeot"));
 
-        System.out.println("--- Shoroo Park ---");
-        
-        // 1. پارک کردن پراید
-        stack.push(c1);
-        System.out.println("Pride park shod.");
+        // 1. تست جستجو
+        int pos = stack.findPosition("A-Pride");
+        System.out.println("Jaygah A-Pride ghabl az sort: " + pos); 
+        // A-Pride دومین ماشینی بود که وارد شد، ولی چون استک برعکسه:
+        // C (ته) -> A (وسط) -> B (سر/top). پس A باید جایگاه 2 باشه.
 
-        // 2. پارک کردن پژو
-        stack.push(c2);
-        System.out.println("Peugeot park shod.");
+        // 2. تست مرتب سازی
+        System.out.println("Dar hale moratab sazi...");
+        stack.sortStack();
 
-        // 3. تلاش برای پارک سمند (باید ارور بده)
-        boolean result = stack.push(c3);
-        if (!result) {
-            System.out.println("Natoonestin Samand ro park konim.");
+        // الان ترتیب باید الفبایی شده باشه: A (سر/top) -> B -> C (ته)
+        // نکته: توی MergeSort ما "لینک ها" رو جابجا کردیم.
+        // لیست پیوندی ما الان شده: A -> B -> C
+        // یعنی top الان باید A باشه.
+
+        System.out.println("--- Bad az Sort ---");
+        System.out.println("Top stack hast: " + stack.peek().id); // انتظار: A-Pride
+
+        // بیایم همه رو خارج کنیم ببینیم ترتیب چجوریه
+        while (!stack.isEmpty()) {
+            System.out.println("Pop: " + stack.pop().id);
         }
-
-        System.out.println("\n--- Shoroo Khorooj ---");
-
-        // 4. خروج اول (باید پژو باشه، چون آخرین نفر اومده بود)
-        Car out1 = stack.pop();
-        System.out.println("Khorooj aval: " + out1.id); // انتظار: Peugeot
-
-        // 5. خروج دوم (باید پراید باشه)
-        Car out2 = stack.pop();
-        System.out.println("Khorooj dovom: " + out2.id); // انتظار: Pride
+        // ترتیب خروج باید A, B, C باشه (چون A الان top هست)
     }
 }
