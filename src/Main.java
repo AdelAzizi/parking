@@ -1,18 +1,28 @@
 public class Main {
     public static void main(String[] args) {
-        // ساختن دو تا ماشین تستی
-        Car c1 = new Car("11-A-111");
-        Car c2 = new Car("22-B-222");
+        // ساختن صف
+        MyQueue queue = new MyQueue();
 
-        // وصل کردن دستی این ها به هم (مثل زنجیر)
-        Node n1 = new Node(c1);
-        Node n2 = new Node(c2);
+        // دو تا ماشین میسازیم
+        Car c1 = new Car("Pride-111");
+        Car c2 = new Car("Peugeot-206");
 
-        n1.next = n2; // نود اول اشاره میکنه به نود دوم
+        // ماشین ها وارد صف میشن
+        System.out.println("Vared shodan be saf...");
+        queue.enqueue(c1);
+        queue.enqueue(c2);
 
-        // چاپ خروجی برای اطمینان
-        System.out.println("Node aval: " + n1.data);
-        // اینجا میرم سراغ next تا ببینم چی توش هست
-        System.out.println("Node badi: " + n1.next.data); 
+        // حالا یکی رو از صف خارج میکنیم
+        Car output1 = queue.dequeue();
+        System.out.println("In mashin az saf raft biroon: " + output1.id);
+        Car output2= queue.dequeue();
+        System.out.println("In mashin az saf raft biroon: " + output2.id);
+        
+
+
+        // چک کنیم نفر بعدی کیه (بدون اینکه حذفش کنیم دستی نگاه میکنیم)
+        if (queue.front != null) {
+            System.out.println("Nafar badi ke nobateshe: " + queue.front.data.id);
+        }
     }
 }
