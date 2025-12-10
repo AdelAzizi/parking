@@ -6,6 +6,6 @@ public class Node {
     // سازنده گره
     public Node(Car c) {
         this.data = c;
-        this.next = null; // اولش به جایی وصل نیست
+        this.next = null;
     }
 }

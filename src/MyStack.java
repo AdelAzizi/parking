@@ -3,7 +3,7 @@ public class MyStack {
     // بالاترین ماشین
     public Node top;
     
-    // ظرفیت کل این کوچه (m)
+    // ظرفیت کل این استک
     public int capacity;
     
     // تعداد ماشین‌هایی که الان پارک شدن
@@ -20,7 +20,8 @@ public class MyStack {
         this.size = 0;
     }
 
-    // 1. ورود ماشین به استک (Push)
+    // Time Complexity: O(1)
+    // 1. ورود ماشین به استک 
     // چون ممکنه جا نباشه  خروجی boolean گذاشتم تا بفهمیم موفق شدیم یا نه 
     public boolean push(Car c) {
         // اول چک میکنیم جا هست 
@@ -31,7 +32,7 @@ public class MyStack {
 
         Node newNode = new Node(c);
 
-        // ماشین جدید میاد جلوی ماشین قبلی (top قبلی) وایمیسه
+        // ماشین جدید میاد جلوی top قبلی  وایمیسه
         newNode.next = this.top;
         
         // حالا ماشین جدید میشه top 
@@ -42,6 +43,7 @@ public class MyStack {
         return true;
     }
 
+    // Time Complexity: O(1)
     // 2 خروج ماشین از استک 
     public Car pop() {
         if (this.top == null) {
@@ -59,7 +61,8 @@ public class MyStack {
         return temp;
     }
 
-    // 3. دیدن ماشین جلویی بدون برداشتن (Peek)
+    // Time Complexity: O(1)
+    // 3. دیدن ماشین جلویی بدون برداشتن
     public Car peek() {
         if (this.top == null) {
             return null;
@@ -67,11 +70,13 @@ public class MyStack {
         return this.top.data;
     }
 
-    // چک کردن پر بودن (کارمون رو توی پارکینگ راحت میکنه)
+    // Time Complexity: O(1)
+    // چک کردن پر بودن 
     public boolean isFull() {
         return (this.size == this.capacity);
     }
     
+    // Time Complexity: O(1)
     // چک کردن خالی بودن
     public boolean isEmpty() {
         return (this.size == 0);
@@ -80,23 +85,20 @@ public class MyStack {
 
 
 
-    // ---------------------------------------------------------
     // توابع پیشرفته
-    // ---------------------------------------------------------
 
-    // پیدا کردن جایگاه یک ماشین بر اساس پلاک
-    // خروجی: عدد 1 یعنی نفر اول (top)، عدد 2 یعنی نفر دوم و...
+    // Time Complexity: O(m)
+    // تابع  findPosition 
+    // خروجی: عدد 1 یعنی نفر اول، عدد 2 یعنی نفر دوم و...
     // اگر پیدا نشد، -1 برمیگردونه
-    
     public int findPosition(String searchId) {
-        Node temp = this.top; // از سر کوچه شروع میکنیم
-        int pos = 1;          // شمارنده
+        Node temp = this.top;
+        int pos = 1; // شمارنده
 
         while (temp != null) {
             if (temp.data.id.equals(searchId)) {
-                return pos; // پیدا شد!
+                return pos; 
             }
-            // میریم بعدی
             temp = temp.next;
             pos++;
         }
@@ -104,8 +106,9 @@ public class MyStack {
         return -1; // کل استک رو گشتیم و نبود
     }
 
-    // --- شروع توابع مرتب سازی (Merge Sort) ---
+    // --- شروع توابع مرتب سازی  ---
 
+    // Time Complexity: O(m log m)
     public void sortStack() {
         // لیست رو مرتب میکنیم و سر جدید رو میذاریم توی top
         this.top = mergeSort(this.top);
@@ -164,7 +167,9 @@ public class MyStack {
         Node slow = head;  //لاکپشت
         Node fast = head.next;   //خرگوش
 
+        // هر دو حرکت خرگوش لاکپشت یک حرکت میکنه پس 
         // وقتی خرگوش برسه ته خط، لاکپشت رسیده وسط
+
         while (fast != null) {
             fast = fast.next;
             if (fast != null) {

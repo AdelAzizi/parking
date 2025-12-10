@@ -11,6 +11,7 @@ public class MyQueue {
         this.rear = null;
     }
 
+    // Time Complexity: O(1)
     // 1. اضافه کردن به صف (enqueue)
     // ماشین میاد ته صف وایمیسه
     public void enqueue(Car c) {
@@ -28,16 +29,16 @@ public class MyQueue {
         }
     }
 
-    // 2. برداشتن از صف (dequeue)
+    // Time Complexity: O(1)
+    // 2. برداشتن از صف 
     // ماشین از سر صف خارج میشه تا بره پارک کنه
     public Car dequeue() {
         // اگر صف خالیه، null برنمیگردونیم
         if (this.front == null) {
-            System.out.println("!!! Hoshdar: Saf khali ast !!!");
             return null;
         }
 
-        // ماشین اولی رو برمیداریم (ذخیره میکنیم تو متغیر temp)
+        // اگر خالی نبود 
         Car temp = this.front.data;
 
         // حالا نفر دوم میشه نفر اول
@@ -51,6 +52,7 @@ public class MyQueue {
         return temp; // ماشین رو تحویل میدیم
     }
 
+    // Time Complexity: O(1)
     // 3. چک کردن اینکه صف خالیه یا نه
     public boolean isEmpty() {
         return (this.front == null);

@@ -1,33 +1,35 @@
 public class ParkingLot {
     
-    // صف ورودی (دمِ در)
+    // صف ورودی 
     public MyQueue queue;
     
-    // آرایه ای از استک ها (ردیف های پارک)
+    // آرایه ای از استک ها 
     public MyStack[] stacks; 
 
     // سازنده پارکینگ
-    // n: تعداد ردیف ها (تعداد استک ها)
-    // m: ظرفیت هر ردیف
+    // n: تعداد استک ها
+    // m: ظرفیت هر استک
     public ParkingLot(int n, int m) {
         this.queue = new MyQueue();
         
         // ساختن آرایه
         this.stacks = new MyStack[n];
-        
-        // حالا باید دونه دونه استک ها رو بسازیم
+
+        // ساخت استک ها
         for (int i = 0; i < n; i++) {
             // شماره استک ها رو از 0 میذاریم تا n-1
             this.stacks[i] = new MyStack(i, m);
         }
     }
 
+    // Time Complexity: O(1)
     // 1. ورود ماشین به صف انتظار 
     public void arrival(Car c) {
         queue.enqueue(c);
         System.out.println("Mashin " + c.id + " vared saf shod.");
     }
 
+    // Time Complexity: O(n)
     // 2. پارک کردن در اولین جای خالی
     public void parkInFirstAvailable() {
         if (queue.isEmpty()) {
@@ -56,6 +58,7 @@ public class ParkingLot {
         }
     }
 
+    // Time Complexity: O(1)
     // 3. پارک کردن در یک استک مشخص 
     public void parkInSpecificStack(int stackId) {
         if (queue.isEmpty()) {
@@ -81,6 +84,8 @@ public class ParkingLot {
         System.out.println("Mashin " + c.id + " raft be Stack " + stackId);
     }
 
+    // Time Complexity: O(n * m)
+    //باید در تمام استک ها که n تا است جست و جو کنیم که هر استک m تا ماشین دارد 
     // 4. پیدا کردن ماشین 
     public void findCar(String carId) {
         boolean found = false;
@@ -93,10 +98,9 @@ public class ParkingLot {
             int nodePosition = stacks[i].findPosition(carId);
             
             if (nodePosition != -1) {
-                System.out.println("\n=== Natije Jostojoo ===");
-                System.out.println("Mashin: " + carId);
-                System.out.println("Shomare Stack: " + i); // این شماره استک هست
-                System.out.println("Shomare Node (Jaygah): " + nodePosition); // اینم جایگاهش در لیست پیوندی
+
+                System.out.println("\n= Natije Jostojoo =");
+                System.out.println("Mashin: " + carId + "Shomare Stack: " + i +"Shomare Node (Jaygah): " + nodePosition);
                 System.out.println("=======================\n");
                 
                 found = true;
@@ -109,6 +113,7 @@ public class ParkingLot {
         }
     }
 
+    // Time Complexity: O(n)
     // 5. خروج ماشین 
     public void exitCar(String carId) {
         boolean exited = false;
@@ -131,6 +136,9 @@ public class ParkingLot {
         }
     }
 
+
+    // Time Complexity: O(m * n)
+    //در بدترین حالت باید m ماشین در اسک iرو به n-j+1 استک بعدی ببره 
     // 6. جابجایی بین دو استک 
     public void relocate(int i, int j) {
         
@@ -182,7 +190,8 @@ public class ParkingLot {
         System.out.println(">>> Payan jabejay (Stack " + i + " kamelan khali shod) <<<\n");
     }
     
-    // نمایش وضعیت کلی 
+    // Time Complexity: O(n)
+    // نمایش وضعیت کلی  (برای دیباگ کردن ساده تر و نمایش بهتر )
     public void printStatus() {
         System.out.println("\n--- Vaziat Parking ---");
         for (int i=0; i<stacks.length; i++) {
