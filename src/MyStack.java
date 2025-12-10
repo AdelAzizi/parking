@@ -76,4 +76,33 @@ public class MyStack {
     public boolean isEmpty() {
         return (this.size == 0);
     }
+
+
+
+
+    // ---------------------------------------------------------
+    // توابع پیشرفته
+    // ---------------------------------------------------------
+
+    // پیدا کردن جایگاه یک ماشین بر اساس پلاک
+    // خروجی: عدد 1 یعنی نفر اول (top)، عدد 2 یعنی نفر دوم و...
+    // اگر پیدا نشد، -1 برمیگردونه
+    
+    public int findPosition(String searchId) {
+        Node temp = this.top; // از سر کوچه شروع میکنیم
+        int pos = 1;          // شمارنده
+
+        while (temp != null) {
+            if (temp.data.id.equals(searchId)) {
+                return pos; // پیدا شد!
+            }
+            // میریم بعدی
+            temp = temp.next;
+            pos++;
+        }
+
+        return -1; // کل استک رو گشتیم و نبود
+    }
+
+    
 }
