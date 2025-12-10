@@ -108,6 +108,7 @@ public class MyStack {
 
     // --- شروع توابع مرتب سازی  ---
 
+    //-- T(M)=2T(M/2)+M --
     // Time Complexity: O(m log m)
     public void sortStack() {
         // لیست رو مرتب میکنیم و سر جدید رو میذاریم توی top
@@ -115,6 +116,7 @@ public class MyStack {
         System.out.println("Stack shomare " + this.id + " moratab shod.");
     }
 
+    // Time Complexity: O(m log m)
     // تابع اصلی بازگشتی
     private Node mergeSort(Node head) {
         // شرط توقف: اگر لیست خالی بود یا فقط یک عضو داشت
@@ -139,6 +141,7 @@ public class MyStack {
         return sortedMerge(left, right);
     }
 
+    // Time Complexity: O(m)
     // تابع کمکی: ادغام دو تا لیست که از قبل مرتب هستن
     private Node sortedMerge(Node a, Node b) {
         Node result = null;
@@ -161,6 +164,7 @@ public class MyStack {
 
     // تابع کمکی: پیدا کردن وسط لیست پیوندی با استفاده از ایده لاکپشت و خرگوش 
     
+    // Time Complexity: O(m)
     private Node getMiddle(Node head) {
         if (head == null) return head;
 
